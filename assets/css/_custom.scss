@@ -2,9 +2,14 @@
 
 :root { --accent: #d4a84b; }
 
-// background
+// background (dark fallback color so the page is never white/gray)
 body, body[theme=dark], body[theme=light] {
-  background: url('../images/bg.webp') center / cover fixed no-repeat !important;
+  background-color: #0d0f12 !important;
+  background-image: url('../images/bg.webp') !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
   font-family: 'Inter', sans-serif;
 }
 body::before {
@@ -55,11 +60,16 @@ header .header-wrapper, .header-wrapper,
 .summary .post-tags a:hover { background: rgba(212,168,75,.18); }
 .summary .post-tags i { display: none; }
 
-// pinned (needs layout override, optional)
+// pinned (optional, needs layout override)
 .summary.pinned { border-left: 2px solid var(--accent); position: relative; }
 .summary.pinned::after {
   content: "📌"; position: absolute; top: 14px; right: 14px;
   width: 34px; height: 34px; border-radius: 50%;
   background: var(--accent); display: flex;
   align-items: center; justify-content: center; font-size: 14px;
+}
+
+// post page readability
+.page.single, .page.archive, .page.home {
+  color: #e8e6e3;
 }
