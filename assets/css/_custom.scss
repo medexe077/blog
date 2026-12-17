@@ -1,85 +1,41 @@
-/* ===== Frost — Dark Theme ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono&display=swap');
+
+:root { --accent: #d4a84b; }
 
 body {
-  background: linear-gradient(180deg, #0d1520 0%, #111c2b 100%) !important;
-  color: #e3edf7 !important;
+  background: url('/images/bg.webp') center / cover fixed no-repeat;
+  font-family: 'Inter', sans-serif;
+}
+body::before {            // dark overlay
+  content: ""; position: fixed; inset: 0;
+  background: rgba(0,0,0,.35); z-index: -1;
 }
 
-/* Header — darkest, almost black-navy, crisp separation */
-#header-desktop,
-#header-mobile {
-  background-color: #0a1119 !important;
-  border-bottom: 1px solid #1c2a3a;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+header .header-wrapper, .header-wrapper {
+  background: rgba(15,13,10,.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,168,75,.15);
 }
 
-#header-desktop .logo,
-#header-mobile .logo {
-  color: #5fd4f0 !important;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-#header-desktop .menu-item,
-#header-mobile .menu-item {
-  color: #a9c4d8 !important;
-}
-
-#header-desktop .menu-item:hover,
-#header-mobile .menu-item:hover {
-  color: #5fd4f0 !important;
-}
-
-/* Profile title on homepage */
-.home-title {
-  color: #5fd4f0;
-  text-shadow: 0 0 20px rgba(95, 212, 240, 0.25);
-}
-
-/* Links */
-a {
-  color: #5fd4f0;
-}
-
-a:hover {
-  color: #9be8fb;
-}
-
-/* Post cards — glassy elevated panels */
-.page.home article.single.summary {
-  background: linear-gradient(160deg, #16212f 0%, #101a26 100%);
-  border: 1px solid #223349;
+.summary {                // post cards
+  background: rgba(30,26,20,.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.06);
   border-radius: 14px;
-  padding: 22px 26px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  padding: 2rem;
+  text-align: center;
+  margin: 1.2rem auto;
+  max-width: 880px;
 }
-
-.page.home article.single.summary:hover {
-  transform: translateY(-4px);
-  border-color: #5fd4f0;
-  box-shadow: 0 8px 28px rgba(95, 212, 240, 0.15), 0 4px 20px rgba(0, 0, 0, 0.4);
+.summary .single-title { font-weight: 700; }
+.summary .post-meta, .summary .post-tags a {
+  font-family: 'JetBrains Mono', monospace;
 }
-
-.page.home article.single.summary .single-title a {
-  color: #f0f6fb;
-  font-weight: 700;
+.summary .post-tags a {   // tag chips
+  background: rgba(212,168,75,.08);
+  border: 1px solid rgba(212,168,75,.3);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: .35rem .8rem;
 }
-
-.page.home article.single.summary .single-title a:hover {
-  color: #5fd4f0;
-}
-
-/* Tags — glowing pill accents */
-.tag {
-  background-color: rgba(95, 212, 240, 0.12) !important;
-  color: #5fd4f0 !important;
-  border: 1px solid rgba(95, 212, 240, 0.3);
-  border-radius: 6px;
-}
-
-/* Footer */
-.footer {
-  color: #4d6178 !important;
-}
+.summary.pinned { border-left: 2px solid var(--accent); }
