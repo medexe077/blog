@@ -1,0 +1,62 @@
+{{- /* Writeup card: used on the home page, /posts/ and taxonomy pages */ -}}
+{{- $meta := partial "journal-meta.html" . -}}
+{{- $excerpt := $meta.tldr -}}
+{{- if not $excerpt -}}
+    {{- $excerpt = .Description | default (.Summary | plainify | htmlUnescape | replaceRE `\s+` " ") -}}
+{{- end -}}
+
+<article class="post-card" itemscope itemtype="http://schema.org/Article">
+    {{- /* Featured image, if a post ever defines one */ -}}
+    {{- $image := .Params.featuredimagepreview | default .Params.featuredimage -}}
+    {{- with .Resources.GetMatch "featured-image-preview" -}}{{- $image = .RelPermalink -}}{{- end -}}
+    {{- with .Resources.GetMatch "featured-image" -}}{{- $image = .RelPermalink -}}{{- end -}}
+    {{- with $image -}}
+        <div class="card-media">
+            {{- dict "Src" . "Title" $.Description "Resources" $.Resources | partial "plugin/img.html" -}}
+        </div>
+    {{- end -}}
+
+    <div class="card-top">
+        {{- with $meta.event -}}
+            <span class="chip chip-event"><i class="fas fa-flag" aria-hidden="true"></i>{{ . }}</span>
+        {{- end -}}
+        {{- with $meta.category -}}
+            <span class="chip chip-cat">{{ . }}</span>
+        {{- end -}}
+        {{- with $meta.difficulty -}}
+            <span class="chip chip-diff {{ $meta.difficultyClass }}"><i class="dot" aria-hidden="true"></i>{{ . }}</span>
+        {{- end -}}
+    </div>
+
+    <h2 class="card-title" itemprop="name headline">
+        <a class="card-link" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+    </h2>
+
+    {{- with $meta.challenge -}}
+        <div class="card-challenge"><span>challenge</span> {{ . }}</div>
+    {{- end -}}
+
+    <p class="card-excerpt">{{ $excerpt | truncate 230 }}</p>
+
+    {{- $tags := slice -}}
+    {{- range .Params.tags -}}
+        {{- $tag := partialCached "function/path.html" . . | printf "/tags/%v" | $.Site.GetPage -}}
+        {{- with $tag -}}{{- $tags = $tags | append . -}}{{- end -}}
+    {{- end -}}
+    {{- with $tags -}}
+        <div class="card-tags">
+            {{- range . -}}<a class="tag" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{- end -}}
+        </div>
+    {{- end -}}
+
+    <div class="card-foot">
+        <div class="card-meta">
+            {{- with .PublishDate.Format "2006-01-02" -}}
+                <time datetime="{{ . }}" itemprop="datePublished">{{ . }}</time>
+            {{- end -}}
+            <span class="sep" aria-hidden="true">/</span>
+            <span>{{ .ReadingTime }} min read</span>
+        </div>
+        <span class="card-cta" aria-hidden="true">Read writeup <i class="fas fa-arrow-right"></i></span>
+    </div>
+</article>

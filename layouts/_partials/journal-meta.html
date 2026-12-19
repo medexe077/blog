@@ -1,0 +1,24 @@
+{{- /*
+  Reads the "Challenge / Event / Category / Difficulty" lines and the TL;DR
+  paragraph that already exist at the top of every writeup, so cards and
+  article headers can show them without touching the post content.
+  Returns a dict: challenge, event, category, difficulty, difficultyClass, tldr
+*/ -}}
+{{- $raw := replace .RawContent "\r" "" -}}
+{{- $m := dict "challenge" "" "event" "" "category" "" "difficulty" "" "difficultyClass" "" "tldr" "" -}}
+{{- range $k := slice "Challenge" "Event" "Category" "Difficulty" -}}
+    {{- with findRESubmatch (printf `(?m)^%s:[ \t]*"?([^"\n]*)"?` $k) $raw 1 -}}
+        {{- $v := trim (index (index . 0) 1) " \t" -}}
+        {{- $m = merge $m (dict (lower $k) $v) -}}
+    {{- end -}}
+{{- end -}}
+{{- with $m.difficulty -}}
+    {{- $first := index (split (lower .) " ") 0 -}}
+    {{- $m = merge $m (dict "difficultyClass" (printf "diff-%s" $first)) -}}
+{{- end -}}
+{{- with findRESubmatch `(?s)##[ \t]*TL;DR[ \t]*\n+(.*?)(?:\n[ \t]*\n|\n##|$)` $raw 1 -}}
+    {{- $t := index (index . 0) 1 | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " -}}
+    {{- $t = trim $t " " -}}
+    {{- $m = merge $m (dict "tldr" $t) -}}
+{{- end -}}
+{{- return $m -}}

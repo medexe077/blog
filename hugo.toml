@@ -34,10 +34,25 @@ theme = "LoveIt"
     enable = true
     [params.page.toc]
       enable = true
+      keepStatic = true
     [params.page.code]
       copy = true
     [params.page.share]
       enable = false
+
+  [params.search]
+    enable = true
+    type = "fuse"
+    contentLength = 4000
+    placeholder = "Search writeups"
+    maxResultLength = 8
+    snippetLength = 40
+    highlightTag = "em"
+    [params.search.fuse]
+      isCaseSensitive = false
+      minMatchCharLength = 2
+      threshold = 0.3
+      ignoreLocation = true
 
 [menu]
   [[menu.main]]
@@ -52,3 +67,6 @@ theme = "LoveIt"
     name = "About"
     url = "/about/"
     weight = 3
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
