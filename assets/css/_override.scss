@@ -12,66 +12,66 @@ $global-line-height: 1.6rem;
 $header-title-font-size: 1.35rem;
 
 // text + surfaces
-$global-background-color: #070a12;
-$global-background-color-dark: #070a12;
-$global-font-color: #cbd4e6;
-$global-font-color-dark: #cbd4e6;
-$global-font-secondary-color: #7f8aa0;
-$global-font-secondary-color-dark: #7f8aa0;
-$global-link-color: #b9c4da;
-$global-link-color-dark: #b9c4da;
+$global-background-color: #0c0b0a;
+$global-background-color-dark: #0c0b0a;
+$global-font-color: #d2cabb;
+$global-font-color-dark: #d2cabb;
+$global-font-secondary-color: #8f8777;
+$global-font-secondary-color-dark: #8f8777;
+$global-link-color: #c9c1b0;
+$global-link-color-dark: #c9c1b0;
 $global-link-hover-color: #ffffff;
 $global-link-hover-color-dark: #ffffff;
-$global-border-color: #1a2132;
-$global-border-color-dark: #1a2132;
+$global-border-color: #2a251c;
+$global-border-color-dark: #2a251c;
 
-$scrollbar-color: #26304a;
-$scrollbar-hover-color: #36456a;
-$selection-color: rgba(110, 231, 208, .28);
-$selection-color-dark: rgba(110, 231, 208, .28);
+$scrollbar-color: #3a3226;
+$scrollbar-hover-color: #524735;
+$selection-color: rgba(226, 184, 92, .28);
+$selection-color-dark: rgba(226, 184, 92, .28);
 
-$header-background-color: #0b1019;
-$header-background-color-dark: #0b1019;
+$header-background-color: #171410;
+$header-background-color-dark: #171410;
 $header-hover-color: #ffffff;
 $header-hover-color-dark: #ffffff;
-$search-background-color: #131a29;
-$search-background-color-dark: #131a29;
+$search-background-color: #1d1913;
+$search-background-color-dark: #1d1913;
 
 // article content
-$single-link-color: #6ee7d0;
-$single-link-color-dark: #6ee7d0;
-$single-link-hover-color: #c4fff3;
-$single-link-hover-color-dark: #c4fff3;
-$table-background-color: #0c121d;
-$table-background-color-dark: #0c121d;
-$table-thead-color: #131b2b;
-$table-thead-color-dark: #131b2b;
-$blockquote-color: #8b9cff;
-$blockquote-color-dark: #8b9cff;
+$single-link-color: #e2b85c;
+$single-link-color-dark: #e2b85c;
+$single-link-hover-color: #f5dc9c;
+$single-link-hover-color-dark: #f5dc9c;
+$table-background-color: #16130f;
+$table-background-color-dark: #16130f;
+$table-thead-color: #1d1913;
+$table-thead-color-dark: #1d1913;
+$blockquote-color: #c9a45a;
+$blockquote-color-dark: #c9a45a;
 
-$pagination-link-color: #b9c4da;
-$pagination-link-color-dark: #b9c4da;
-$pagination-link-hover-color: #6ee7d0;
-$pagination-link-hover-color-dark: #6ee7d0;
+$pagination-link-color: #c9c1b0;
+$pagination-link-color-dark: #c9c1b0;
+$pagination-link-hover-color: #e2b85c;
+$pagination-link-hover-color-dark: #e2b85c;
 
 // code
 $code-color: #f2c27a;
 $code-color-dark: #f2c27a;
-$code-background-color: #0a0e17;
-$code-background-color-dark: #0a0e17;
-$code-info-color: #7f8aa0;
-$code-info-color-dark: #7f8aa0;
+$code-background-color: #13110e;
+$code-background-color-dark: #13110e;
+$code-info-color: #8f8777;
+$code-info-color-dark: #8f8777;
 
 $code-highlight-color-map-dark: map-merge($code-highlight-color-map-dark, (
-  "p": #8f9bb3,
+  "p": #9a9282,
   "k": #a5b4ff, "kc": #a5b4ff, "kd": #a5b4ff, "kn": #a5b4ff, "kp": #a5b4ff, "kr": #a5b4ff, "kt": #7fd8f5,
-  "n": #cbd4e6, "nx": #cbd4e6,
-  "na": #7fb7ff, "nb": #6ee7d0, "bp": #f2b866, "nc": #f2b866, "no": #7fb7ff, "nd": #f2b866,
-  "nf": #7fb7ff, "fm": #6ee7d0, "nn": #7fb7ff, "nt": #7fb7ff, "nv": #cbd4e6,
-  "l": #6ee7d0, "ld": #6ee7d0,
+  "n": #d2cabb, "nx": #d2cabb,
+  "na": #7fb7ff, "nb": #e2b85c, "bp": #f2b866, "nc": #f2b866, "no": #7fb7ff, "nd": #f2b866,
+  "nf": #7fb7ff, "fm": #e2b85c, "nn": #7fb7ff, "nt": #7fb7ff, "nv": #d2cabb,
+  "l": #e2b85c, "ld": #e2b85c,
   "s": #86e7c6, "sa": #86e7c6, "sb": #86e7c6, "sc": #86e7c6, "dl": #86e7c6, "sd": #86e7c6, "s2": #86e7c6,
   "se": #f2b866, "sh": #86e7c6, "si": #86e7c6, "sx": #86e7c6, "sr": #86e7c6, "s1": #86e7c6, "ss": #86e7c6,
   "m": #f2b866, "mb": #f2b866, "mf": #f2b866, "mh": #f2b866, "mi": #f2b866, "il": #f2b866, "mo": #f2b866,
   "o": #f2b866, "ow": #a5b4ff,
-  "c": #5f6b82, "ch": #5f6b82, "cm": #5f6b82, "c1": #5f6b82, "cs": #5f6b82, "cp": #5f6b82, "cpf": #5f6b82
+  "c": #6f675a, "ch": #6f675a, "cm": #6f675a, "c1": #6f675a, "cs": #6f675a, "cp": #6f675a, "cpf": #6f675a
 ));

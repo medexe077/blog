@@ -3,32 +3,28 @@
   src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
   src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
-@font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap;
-  src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap;
-  src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
 
 // ---------- Design tokens ----------
 :root {
-  --bg: #070a12;
-  --ink: #eef2fa;
-  --ink-2: #b4bed2;
-  --ink-3: #7f8aa0;
+  --bg: #0c0b0a;
+  --ink: #f3efe6;
+  --ink-2: #bdb5a6;
+  --ink-3: #8f8777;
 
-  --mint: #6ee7d0;
-  --violet: #8b9cff;
+  --mint: #e2b85c;
+  --violet: #c9a45a;
   --amber: #f2b866;
   --rose: #ff9db0;
   --accent: var(--mint);
 
-  --glass: rgba(13, 18, 29, .60);
-  --glass-strong: rgba(10, 14, 23, .78);
+  --glass: rgba(28, 24, 19, .60);
+  --glass-strong: rgba(24, 21, 17, .78);
   --glass-soft: rgba(255, 255, 255, .035);
   --line: rgba(255, 255, 255, .085);
   --line-hi: rgba(255, 255, 255, .16);
 
-  --r-xl: 28px;
-  --r-lg: 20px;
+  --r-xl: 22px;
+  --r-lg: 18px;
   --r-md: 14px;
   --r-sm: 10px;
   --r-pill: 999px;
@@ -36,7 +32,7 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 28px 60px -28px rgba(0, 0, 0, .85);
   --shadow-lift: 0 1px 0 rgba(255, 255, 255, .09) inset, 0 34px 70px -26px rgba(0, 0, 0, .9);
 
-  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 

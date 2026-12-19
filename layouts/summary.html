@@ -16,21 +16,11 @@
         </div>
     {{- end -}}
 
-    <div class="card-top">
-        {{- with $meta.event -}}
-            <span class="chip chip-event"><i class="fas fa-flag" aria-hidden="true"></i>{{ . }}</span>
-        {{- end -}}
-        {{- with $meta.category -}}
-            <span class="chip chip-cat">{{ . }}</span>
-        {{- end -}}
-        {{- with $meta.difficulty -}}
-            <span class="chip chip-diff {{ $meta.difficultyClass }}"><i class="dot" aria-hidden="true"></i>{{ . }}</span>
-        {{- end -}}
-    </div>
-
     <h2 class="card-title" itemprop="name headline">
         <a class="card-link" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
     </h2>
+
+    <div class="card-author"><span class="avatar" aria-hidden="true"></span>{{ .Params.author | default .Site.Params.Author.name | default .Site.Title }}</div>
 
     {{- with $meta.challenge -}}
         <div class="card-challenge"><span>challenge</span> {{ . }}</div>
@@ -38,16 +28,15 @@
 
     <p class="card-excerpt">{{ $excerpt | truncate 230 }}</p>
 
-    {{- $tags := slice -}}
-    {{- range .Params.tags -}}
-        {{- $tag := partialCached "function/path.html" . . | printf "/tags/%v" | $.Site.GetPage -}}
-        {{- with $tag -}}{{- $tags = $tags | append . -}}{{- end -}}
-    {{- end -}}
-    {{- with $tags -}}
-        <div class="card-tags">
-            {{- range . -}}<a class="tag" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{- end -}}
-        </div>
-    {{- end -}}
+    <div class="card-tags">
+        {{- with $meta.event -}}<span class="chip chip-event"><i class="fas fa-flag" aria-hidden="true"></i>{{ . }}</span>{{- end -}}
+        {{- with $meta.category -}}<span class="chip chip-cat">{{ . }}</span>{{- end -}}
+        {{- with $meta.difficulty -}}<span class="chip chip-diff {{ $meta.difficultyClass }}"><i class="dot" aria-hidden="true"></i>{{ . }}</span>{{- end -}}
+        {{- range .Params.tags -}}
+            {{- $tag := partialCached "function/path.html" . . | printf "/tags/%v" | $.Site.GetPage -}}
+            {{- with $tag -}}<a class="chip chip-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{- end -}}
+        {{- end -}}
+    </div>
 
     <div class="card-foot">
         <div class="card-meta">

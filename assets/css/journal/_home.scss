@@ -3,7 +3,7 @@
 // ==============================================================
 
 // page widths (the theme sizes .page in %, we use a max-width instead)
-.wrapper main .page { width: 100%; max-width: 1120px; margin: 0 auto; padding-top: 0; }
+.wrapper main .page { width: 100%; max-width: 980px; margin: 0 auto; padding-top: 0; }
 .wrapper main .page.single { max-width: 860px; }
 
 // ---------------- Hero ----------------
@@ -13,8 +13,8 @@
   text-align: center; overflow: hidden;
   border-radius: var(--r-xl);
   background:
-    radial-gradient(520px 220px at 50% 0%, rgba(110, 231, 208, .13), transparent 70%),
-    linear-gradient(160deg, rgba(20, 27, 42, .62), rgba(9, 13, 21, .66));
+    radial-gradient(520px 220px at 50% 0%, rgba(226, 184, 92, .13), transparent 70%),
+    linear-gradient(160deg, rgba(38, 33, 26, .62), rgba(22, 19, 15, .66));
   border: 1px solid var(--line);
   -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
   box-shadow: var(--shadow-card);
@@ -25,8 +25,8 @@
   display: inline-block; margin-bottom: 1.1rem; padding: .42rem .85rem;
   font: 500 .72rem/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase;
   color: var(--mint);
-  border: 1px solid rgba(110, 231, 208, .25); border-radius: var(--r-pill);
-  background: rgba(110, 231, 208, .07);
+  border: 1px solid rgba(226, 184, 92, .25); border-radius: var(--r-pill);
+  background: rgba(226, 184, 92, .07);
 }
 .page.home .home-profile::after {   // faint scan-grid texture behind the text
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
@@ -40,8 +40,8 @@
 
 .wrapper .page.home .home-profile .home-title {
   margin: 0; padding: 0;
-  font: 400 clamp(3.6rem, 11vw, 6.6rem)/.95 var(--font-display);
-  letter-spacing: -.02em;
+  font: 800 clamp(3.2rem, 10vw, 5.8rem)/1 var(--font-display);
+  letter-spacing: -.035em;
   background: linear-gradient(180deg, #ffffff 30%, #9fb0d0 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -63,7 +63,7 @@
 }
 .wrapper .page.home .home-profile .links a:hover {
   color: var(--mint); transform: translateY(-3px);
-  border-color: rgba(110, 231, 208, .4); background: rgba(110, 231, 208, .08);
+  border-color: rgba(226, 184, 92, .4); background: rgba(226, 184, 92, .08);
 }
 .wrapper .page.home .home-profile .links a * { vertical-align: baseline; }
 
@@ -74,30 +74,27 @@
   animation: rise .8s .1s var(--ease) both;
 }
 .section-title {
-  margin: 0; font: 400 clamp(2rem, 4vw, 2.7rem)/1.1 var(--font-display); letter-spacing: -.01em; color: var(--ink);
+  margin: 0; font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); text-shadow: 0 2px 18px rgba(0, 0, 0, .85);
 }
 .section-title i { font-size: .6em; color: var(--mint); vertical-align: .12em; }
 .page-head { margin: .4rem .35rem 1.8rem; }
 .section-count {
   font: 500 .74rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
-  padding: .45rem .75rem; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--glass-soft);
+  padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--glass-strong);
 }
 
 // ---------------- Cards ----------------
-.card-grid {
-  display: grid; gap: 1.3rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr));
-}
+.card-grid { display: grid; gap: 1.6rem; grid-template-columns: 1fr; }
 
 .post-card {
   --accent: var(--mint);
   --mx: 50%; --my: 0%;
   position: relative; isolation: isolate;
-  display: flex; flex-direction: column; gap: .95rem;
-  padding: 1.7rem 1.7rem 1.4rem;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;
+  padding: 2.4rem 2.4rem 1.6rem;
   border-radius: var(--r-lg);
-  background: linear-gradient(160deg, rgba(20, 27, 42, .68), rgba(9, 13, 21, .66));
-  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(38, 33, 26, .68), rgba(22, 19, 15, .66));
+  border: 1px solid var(--line); border-left: 2px solid rgba(226, 184, 92, .35);
   -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
   box-shadow: var(--shadow-card);
   transition: transform .35s var(--ease), border-color .3s var(--ease), box-shadow .35s var(--ease);
@@ -120,7 +117,7 @@
     opacity: 0; transition: opacity .35s;
   }
   &:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px); border-left-color: var(--accent);
     border-color: color-mix(in srgb, var(--accent) 38%, transparent);
     box-shadow: var(--shadow-lift), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
     &::before { opacity: 1; }
@@ -129,13 +126,15 @@
   &:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 }
 
-.card-media { margin: -1.7rem -1.7rem .4rem; overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0;
+.card-media { align-self: stretch; margin: -2.4rem -2.4rem .4rem; overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0;
   img { width: 100%; height: auto; display: block; } }
 
 .card-top { display: flex; flex-wrap: wrap; gap: .45rem; }
 
-.card-title {
-  margin: .1rem 0 0; font: 400 clamp(1.7rem, 2.6vw, 2.15rem)/1.12 var(--font-display); letter-spacing: -.01em;
+.card-title { margin: 0; font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 var(--font-display); letter-spacing: -.015em; }
+.card-author {
+  display: inline-flex; align-items: center; gap: .6rem; font: 500 .88rem var(--font-mono); color: var(--ink-2);
+  .avatar { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #000 url("../images/flake.webp") center / cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2); }
 }
 .card-title a, .card-link { color: var(--ink) !important; text-decoration: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }   // whole card clickable
@@ -144,20 +143,18 @@
 .post-card:has(.card-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .card-challenge {
-  font: 500 .8rem/1.4 var(--font-mono); color: var(--ink-2); margin-top: -.35rem;
+  font: 500 .8rem/1.4 var(--font-mono); color: var(--ink-2);
   span { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; margin-right: .5rem; }
 }
 .card-excerpt {
-  margin: 0; font-size: .96rem; line-height: 1.65; color: var(--ink-2);
+  margin: 0; max-width: 46rem; font-size: 1.05rem; line-height: 1.65; color: var(--ink-2);
   display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
 }
 
-.card-tags { display: flex; flex-wrap: wrap; gap: .4rem; position: relative; z-index: 2; }
-.card-tags .tag, .chip-tag { font: 500 .74rem/1 var(--font-mono); color: var(--ink-3); padding: .3rem .1rem; }
-.card-tags .tag:hover, .chip-tag:hover { color: var(--accent); }
+.card-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-top: .3rem; position: relative; z-index: 2; }
 
 .card-foot {
-  margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--line);
+  align-self: stretch; margin-top: .4rem; padding-top: 1rem; border-top: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .card-meta { font: 500 .76rem/1 var(--font-mono); color: var(--ink-3); .sep { margin: 0 .55rem; opacity: .5; } }
@@ -175,13 +172,12 @@
 // ---------------- Chips ----------------
 .chip {
   display: inline-flex; align-items: center; gap: .45rem;
-  padding: .42rem .72rem; border-radius: var(--r-pill);
-  font: 500 .72rem/1 var(--font-mono); letter-spacing: .02em; white-space: nowrap;
-  color: var(--ink-2); background: var(--glass-soft); border: 1px solid var(--line);
+  padding: .55rem .85rem; border-radius: 9px;
+  font: 600 .82rem/1 var(--font-mono); letter-spacing: 0; white-space: nowrap;
+  color: #e3c98a; background: rgba(226, 184, 92, .07); border: 1px solid rgba(226, 184, 92, .22);
   i.fas { font-size: .62rem; }
 }
-.chip-event { color: var(--mint); background: rgba(110, 231, 208, .08); border-color: rgba(110, 231, 208, .24); }
-.chip-cat   { color: #b7c1ff; background: rgba(139, 156, 255, .09); border-color: rgba(139, 156, 255, .26); }
+a.chip-tag:hover { color: #fff; border-color: rgba(226, 184, 92, .55); }
 .chip-diff  .dot { width: .46rem; height: .46rem; border-radius: 50%; background: var(--ink-3); box-shadow: 0 0 8px currentColor; }
 .chip-diff.diff-easy   .dot { background: var(--mint); color: var(--mint); }
 .chip-diff.diff-medium .dot { background: var(--amber); color: var(--amber); }
@@ -190,8 +186,8 @@
 // ---------------- Mobile ----------------
 @media only screen and (max-width: 680px) {
   .card-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .post-card { padding: 1.35rem 1.25rem 1.1rem; }
-  .card-media { margin: -1.35rem -1.25rem .3rem; }
+  .post-card { padding: 1.7rem 1.25rem 1.1rem; }
+  .card-media { margin: -1.7rem -1.25rem .3rem; }
   .card-foot { flex-wrap: wrap; }
   .wrapper .page.home .home-profile { margin-bottom: 2.2rem; }
 }
