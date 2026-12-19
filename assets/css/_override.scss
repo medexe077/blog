@@ -1,6 +1,77 @@
+// ==============================================================
+// Theme variable overrides ("Midnight Journal")
+// The site is dark-only, so only the *-dark values really matter;
+// the light values are set to match so nothing can flash white.
+// ==============================================================
 
-$dark-scheme-main-color: #6fa8d4 !default;        // icy accent blue (links, highlights)
-$dark-scheme-background-color: #1b2530 !default;   // deep blue-gray background
-$dark-scheme-font-color: #d7e3ec !default;         // pale frosty text
-$dark-scheme-block-background-color: #24313f !default; // card/box background
-$dark-scheme-border-color: #3a4b5c !default;       // subtle blue-gray borders
+$global-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Emoji, Helvetica, Arial, sans-serif;
+$code-font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+$code-font-size: .86rem;
+$global-line-height: 1.6rem;
+
+$header-title-font-size: 1.35rem;
+
+// text + surfaces
+$global-background-color: #070a12;
+$global-background-color-dark: #070a12;
+$global-font-color: #cbd4e6;
+$global-font-color-dark: #cbd4e6;
+$global-font-secondary-color: #7f8aa0;
+$global-font-secondary-color-dark: #7f8aa0;
+$global-link-color: #b9c4da;
+$global-link-color-dark: #b9c4da;
+$global-link-hover-color: #ffffff;
+$global-link-hover-color-dark: #ffffff;
+$global-border-color: #1a2132;
+$global-border-color-dark: #1a2132;
+
+$scrollbar-color: #26304a;
+$scrollbar-hover-color: #36456a;
+$selection-color: rgba(110, 231, 208, .28);
+$selection-color-dark: rgba(110, 231, 208, .28);
+
+$header-background-color: #0b1019;
+$header-background-color-dark: #0b1019;
+$header-hover-color: #ffffff;
+$header-hover-color-dark: #ffffff;
+$search-background-color: #131a29;
+$search-background-color-dark: #131a29;
+
+// article content
+$single-link-color: #6ee7d0;
+$single-link-color-dark: #6ee7d0;
+$single-link-hover-color: #c4fff3;
+$single-link-hover-color-dark: #c4fff3;
+$table-background-color: #0c121d;
+$table-background-color-dark: #0c121d;
+$table-thead-color: #131b2b;
+$table-thead-color-dark: #131b2b;
+$blockquote-color: #8b9cff;
+$blockquote-color-dark: #8b9cff;
+
+$pagination-link-color: #b9c4da;
+$pagination-link-color-dark: #b9c4da;
+$pagination-link-hover-color: #6ee7d0;
+$pagination-link-hover-color-dark: #6ee7d0;
+
+// code
+$code-color: #f2c27a;
+$code-color-dark: #f2c27a;
+$code-background-color: #0a0e17;
+$code-background-color-dark: #0a0e17;
+$code-info-color: #7f8aa0;
+$code-info-color-dark: #7f8aa0;
+
+$code-highlight-color-map-dark: map-merge($code-highlight-color-map-dark, (
+  "p": #8f9bb3,
+  "k": #a5b4ff, "kc": #a5b4ff, "kd": #a5b4ff, "kn": #a5b4ff, "kp": #a5b4ff, "kr": #a5b4ff, "kt": #7fd8f5,
+  "n": #cbd4e6, "nx": #cbd4e6,
+  "na": #7fb7ff, "nb": #6ee7d0, "bp": #f2b866, "nc": #f2b866, "no": #7fb7ff, "nd": #f2b866,
+  "nf": #7fb7ff, "fm": #6ee7d0, "nn": #7fb7ff, "nt": #7fb7ff, "nv": #cbd4e6,
+  "l": #6ee7d0, "ld": #6ee7d0,
+  "s": #86e7c6, "sa": #86e7c6, "sb": #86e7c6, "sc": #86e7c6, "dl": #86e7c6, "sd": #86e7c6, "s2": #86e7c6,
+  "se": #f2b866, "sh": #86e7c6, "si": #86e7c6, "sx": #86e7c6, "sr": #86e7c6, "s1": #86e7c6, "ss": #86e7c6,
+  "m": #f2b866, "mb": #f2b866, "mf": #f2b866, "mh": #f2b866, "mi": #f2b866, "il": #f2b866, "mo": #f2b866,
+  "o": #f2b866, "ow": #a5b4ff,
+  "c": #5f6b82, "ch": #5f6b82, "cm": #5f6b82, "c1": #5f6b82, "cs": #5f6b82, "cp": #5f6b82, "cpf": #5f6b82
+));
