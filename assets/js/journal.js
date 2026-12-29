@@ -105,6 +105,14 @@
     used.forEach(function (el) { el.remove(); });
   })();
 
+  /* 4b. Severity badges: table cells that are exactly Critical / High / Medium / Low */
+  doc.querySelectorAll('article.page.single .content td').forEach(function (td) {
+    var t = td.textContent.trim().toLowerCase();
+    if (['critical', 'high', 'medium', 'low'].indexOf(t) > -1) {
+      td.innerHTML = '<span class="sev sev-' + t + '">' + td.innerHTML + '</span>';
+    }
+  });
+
   /* 5. Flag callouts: click to copy the flag text */
   doc.querySelectorAll('article.page.single .content h2[id^="flag"]').forEach(function (h) {
     h.setAttribute('title', 'Click to copy the flag');
