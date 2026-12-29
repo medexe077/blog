@@ -77,7 +77,8 @@
   margin: 0; font: 700 clamp(1.8rem, 4vw, 2.4rem)/1.15 var(--font-display); letter-spacing: -.02em; color: var(--ink); text-shadow: 0 2px 18px rgba(0, 0, 0, .85);
 }
 .section-title i { font-size: .6em; color: var(--mint); vertical-align: .12em; }
-.page-head { margin: .4rem .35rem 1.8rem; }
+.page-head { margin: .4rem .35rem 1.2rem; }
+.section-lead { margin: 0 .35rem 1.8rem; max-width: 40rem; font-size: 1.05rem; line-height: 1.6; color: var(--ink-2); }
 .section-count {
   font: 500 .74rem/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3);
   padding: .45rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--glass-strong);

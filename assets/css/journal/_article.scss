@@ -103,7 +103,7 @@
     display: inline; padding: .12rem .45rem; border-radius: 7px;
     font-family: var(--font-mono); font-size: .86em; color: #f2c27a;
     background: rgba(242, 184, 102, .09); border: 1px solid rgba(242, 184, 102, .18);
-    word-break: break-word;
+    word-break: normal; overflow-wrap: break-word;
   }
 
   // images / figures
@@ -125,8 +125,9 @@
     p { margin: .3rem 0; }
   }
 
-  table { width: 100%; margin: 1.5rem 0; border-collapse: separate; border-spacing: 0; background: transparent;
-    border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: .93rem; display: block; overflow-x: auto; }
+  table { display: table; width: 100%; margin: 1.5rem 0; border-collapse: separate; border-spacing: 0; background: transparent;
+    border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: .93rem; }
+  thead:not(:has(th:not(:empty))) { display: none; }
   thead { background: rgba(255, 255, 255, .05); }
   th, td { padding: .65rem 1rem; border: 0; border-bottom: 1px solid var(--line); text-align: left; }
   tr:last-child td { border-bottom: 0; }
@@ -182,6 +183,14 @@
   }
 }
 
+// severity badges (built by journal.js from table cells)
+.sev { display: inline-block; padding: .22rem .6rem; border-radius: 7px; font: 600 .74rem/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
+  border: 1px solid currentColor; }
+.sev-critical { color: #ff9db0; background: rgba(255, 157, 176, .10); }
+.sev-high     { color: #f2b866; background: rgba(242, 184, 102, .10); }
+.sev-medium   { color: #e2d36a; background: rgba(226, 211, 106, .10); }
+.sev-low      { color: #86e7c6; background: rgba(134, 231, 198, .10); }
+
 // spec sheet (built by journal.js from the Challenge/Event/Category/Difficulty lines)
 .spec-sheet {
   display: grid; margin-top: -.2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .25rem 1.5rem;
@@ -236,6 +245,7 @@ body.lightbox-open { overflow: hidden; }
   .wrapper .page.single { border-radius: var(--r-lg); padding: 1.25rem 1.1rem 1.6rem; }
   .wrapper .page.single::before { left: 1.5rem; right: 1.5rem; }
   .wrapper .page.single .content { font-size: 1rem; line-height: 1.75; }
+  .wrapper .page.single .content table { display: block; overflow-x: auto; }
   .wrapper .page.single .content h2[id^="flag"] { padding: 3.6rem 1rem 1rem; }
   .wrapper .page.single .content h2[id^="flag"]::before { top: 1rem; transform: none; }
 }

@@ -46,6 +46,6 @@
             <span class="sep" aria-hidden="true">/</span>
             <span>{{ .ReadingTime }} min read</span>
         </div>
-        <span class="card-cta" aria-hidden="true">Read writeup <i class="fas fa-arrow-right"></i></span>
+        <span class="card-cta" aria-hidden="true">{{ if eq .Section "blueteam" }}Read report{{ else }}Read writeup{{ end }} <i class="fas fa-arrow-right"></i></span>
     </div>
 </article>
