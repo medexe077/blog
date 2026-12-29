@@ -1,0 +1,32 @@
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>Wazuh - Tag - fr0st Blog</title><link>https://medexe077.github.io/blog/tags/wazuh/</link><description>Wazuh - Tag - fr0st Blog</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><managingEditor>mohamed_kheddari@etu.univ-blida.dz (fr0st)</managingEditor><webMaster>mohamed_kheddari@etu.univ-blida.dz (fr0st)</webMaster><lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://medexe077.github.io/blog/tags/wazuh/" rel="self" type="application/rss+xml"/><item><title>Wazuh 5.0.0 Security Monitoring Deployment and Detection Validation</title><link>https://medexe077.github.io/blog/blueteam/wazuh-detection-validation/</link><pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate><author>mohamed_kheddari@etu.univ-blida.dz (fr0st)</author><guid>https://medexe077.github.io/blog/blueteam/wazuh-detection-validation/</guid><description><![CDATA[<table>
+	<thead>
+			<tr>
+					<th></th>
+					<th></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Project</td>
+					<td>Info &amp; DataSec Project</td>
+			</tr>
+			<tr>
+					<td>Prepared by</td>
+					<td>fr0st</td>
+			</tr>
+			<tr>
+					<td>Date</td>
+					<td>December 28, 2026</td>
+			</tr>
+			<tr>
+					<td>Monitoring platform</td>
+					<td>Wazuh 5.0.0, single-node Docker deployment</td>
+			</tr>
+			<tr>
+					<td>Monitored environment</td>
+					<td>WSL2 Ubuntu 24.04.4 LTS on Windows 11</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="1-objective">1. Objective</h2>
+<p>This report documents the deployment of a Wazuh 5.0.0 security monitoring pipeline for the Project Boustia e-commerce application, and the validation of that pipeline against four known attack classes affecting the application. The work covers application log collection, normalization through the Wazuh Engine, authoring of detection rules, configuration of a detector, and confirmation that each attack class is correctly logged, decoded, matched against a rule, and surfaced as a security finding.</p>]]></description></item></channel></rss>
