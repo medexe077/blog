@@ -92,7 +92,9 @@
     .details-summary.toc-title { pointer-events: none; padding: .8rem 1rem .5rem; .details-icon { display: none; } }
     .details-content.toc-content { display: block !important; padding: 0 1rem; font-size: .82rem; }
     #TableOfContents a { padding: .3rem 0; }
-    #TableOfContents ul ul { display: none; }
+    #TableOfContents ul ul { margin-left: .4rem; padding-left: .7rem; }
+    #TableOfContents ul ul li a { display: block; }
+    #TableOfContents ul ul li a::before { content: none !important; }
   }
 }
 
