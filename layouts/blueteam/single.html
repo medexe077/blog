@@ -19,6 +19,7 @@
     {{- end -}}
 
     <div class="read-progress" aria-hidden="true"><span></span></div>
+    <div class="post-layout">
     <article class="page single">
                 <a class="back-link" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}{{ .Site.Home.RelPermalink }}{{ end }}"><i class="fas fa-arrow-left" aria-hidden="true"></i> All reports</a>
 
@@ -87,19 +88,6 @@
             </div>
         {{- end -}}
 
-        {{- /* Static TOC */ -}}
-        {{- if ne $toc.enable false -}}
-            <div class="details toc open" id="toc-static"  data-kept="{{ if $toc.keepStatic }}true{{ end }}">
-                <div class="details-summary toc-title">
-                    <span>{{ T "contents" }}</span>
-                    <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
-                </div>
-                <div class="details-content toc-content" id="toc-content-static">
-                    {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
-                </div>
-            </div>
-        {{- end -}}
-
         {{- /* Content */ -}}
         <div class="content" id="content">
             {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
@@ -111,4 +99,18 @@
         {{- /* Comment */ -}}
         {{- partial "comment.html" . -}}
     </article>
+
+    {{- /* Table of contents: sticky rail on wide screens, inline box otherwise */ -}}
+    {{- if ne $toc.enable false -}}
+        <div class="details toc open" id="toc-static"  data-kept="{{ if $toc.keepStatic }}true{{ end }}">
+            <div class="details-summary toc-title">
+                <span>{{ T "contents" }}</span>
+                <span><i class="details-icon fas fa-angle-right" aria-hidden="true"></i></span>
+            </div>
+            <div class="details-content toc-content" id="toc-content-static">
+                {{- dict "Content" .TableOfContents "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
+            </div>
+        </div>
+    {{- end -}}
+    </div>
 {{- end -}}

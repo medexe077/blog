@@ -127,4 +127,39 @@
       }).catch(function () {});
     });
   });
+
+  /* 4c. Contents list: highlight the section being read (scroll-spy) */
+  (function () {
+    var toc = doc.getElementById('toc-static');
+    var content = doc.getElementById('content');
+    if (!toc || !content) return;
+    var links = [].slice.call(toc.querySelectorAll('#TableOfContents a[href^="#"]'));
+    if (!links.length) return;
+    var items = links.map(function (a) {
+      var id = decodeURIComponent(a.getAttribute('href').slice(1));
+      return { a: a, el: doc.getElementById(id) };
+    }).filter(function (x) { return x.el; });
+    var current = null;
+    function update() {
+      var line = 130, active = items[0];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].el.getBoundingClientRect().top <= line) active = items[i]; else break;
+      }
+      if (window.innerHeight + window.scrollY >= doc.body.scrollHeight - 4) active = items[items.length - 1];
+      if (active === current) return;
+      if (current) current.a.classList.remove('is-active');
+      current = active; active.a.classList.add('is-active');
+      if (getComputedStyle(toc).position === 'fixed') {
+        var t = active.a.offsetTop - toc.clientHeight / 2;
+        toc.scrollTo({ top: t, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+    var pending = false;
+    window.addEventListener('scroll', function () {
+      if (pending) return; pending = true;
+      requestAnimationFrame(function () { pending = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
 })();
